@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAYZOO - شحن الألعاب والتطبيقات</title>
+<style>
+/* === إعدادات أساسية === */
+:root {
+  --primary-color: #ff4d4d;
+  --secondary-color: #ff944d;
+  --accent-color: #4d7bff;
+  --dark-bg: #0c0c0c;
+  --light-bg: #f8f9fa;
+  --card-dark: rgba(255,255,255,0.05);
+  --card-light: rgba(255,255,255,0.9);
+  
+  /* نظام الأبعاد المتناسق */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  --font-xs: 11px;
+  --font-sm: 13px;
+  --font-md: 15px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+  --font-xxl: 28px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {  
+  background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a2e 50%, #16213e 100%);
+  color: #fff;  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.5;
+}  
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 77, 77, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 148, 77, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(77, 123, 255, 0.05) 0%, transparent 50%);
+  z-index: -1;
+}
+
+body.light {
+  background: linear-gradient(135deg, var(--light-bg) 0%, #e9ecef 50%, #dee2e6 100%);
+  color: #222;
+}
+
+body.light::before {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 77, 77, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 148, 77, 0.05) 0%, transparent 50%);
+}
+
+/* شريط التقدم */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  width: 0%;
+  z-index: 1001;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+}
+
+/* === الهيدر المحسن === */
+.header {  
+  padding: var(--space-md) var(--space-lg);
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  position: sticky;
+  top: 0;
+  background: rgba(10, 10, 10, 0.95);
+  z-index: 1000;
+  transition: background 0.3s;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  gap: var(--space-lg);
+}  
+
+body.light .header {
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* الشعار الجديد PAYZOO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s;
+}
+
+body.light .logo {
+  color: #222;
+}
+
+.logo-text {
+  display: flex;
+  align-items: center;
+}
+
+.logo-pay {
+  color: inherit;
+}
+
+.logo-z {
+  color: var(--primary-color);
+}
+
+.logo-oo {
+  color: inherit;
+}
+
+.logo-icon {
+  font-size: 24px;
+  margin-right: 5px;
+}
+
+/* القائمة الرئيسية المحسنة */
+.nav-menu {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+body.light .nav-link {
+  color: #333;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+
+.nav-link:hover::before {
+  opacity: 0.1;
+}
+
+.nav-link.active {
+  color: var(--secondary-color);
+  background: rgba(255, 148, 77, 0.1);
+}
+
+.nav-link.active::before {
+  opacity: 0.15;
+}
+
+.nav-icon {
+  font-size: 16px;
+  width: 18px;
+  text-align: center;
+}
+
+.toggle-theme {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #444, #111);
+  color: #fff;
+  font-size: var(--font-sm);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+body.light .toggle-theme {
+  background: linear-gradient(45deg, #eee, #ccc);
+  color: #000;
+}
+
+.toggle-theme:hover {
+  transform: scale(1.05);
+}
+
+/* === الهيرو سيكشن === */
+.hero {
+  padding: var(--space-xxl) var(--space-lg) var(--space-xl);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255,77,77,0.1) 0%, transparent 50%);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: var(--font-xxl);
+  margin-bottom: var(--space-md);
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: var(--font-md);
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.6;
+}
+
+/* === إحصائيات مصغرة === */
+.mini-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0; /* تقليل المسافة */
+  flex-wrap: wrap;
+}
+
+.mini-stat {
+  text-align: center;
+  padding: var(--space-md); /* تقليل الحشوة */
+  min-width: 120px;
+}
+
+.mini-number {
+  font-size: var(--font-xl);
+  font-weight: bold;
+  color: var(--secondary-color);
+  display: block;
+  text-shadow: 0 0 10px rgba(255, 148, 77, 0.3);
+  line-height: 1.2;
+  margin-bottom: var(--space-xs);
+}
+
+.mini-label {
+  font-size: var(--font-sm);
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* === خانة البحث === */
+.search-container {
+  margin: var(--space-lg) auto; /* تقليل المسافة */
+  max-width: 500px;
+  padding: 0 var(--space-lg);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--card-dark);
+  border-radius: 25px;
+  padding: var(--space-sm) var(--space-lg);
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  backdrop-filter: blur(5px);
+  gap: var(--space-sm);
+}
+body.light .search-box {
+  background: rgba(0,0,0,0.05);
+}
+.search-box:focus-within {
+  border-color: var(--secondary-color);
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(255, 148, 77, 0.2);
+}
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  padding: var(--space-sm);
+  color: inherit;
+  font-size: var(--font-md);
+  min-width: 0;
+}
+.search-box i {
+  color: #888;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* === الأقسام === */
+.section-title {
+  font-size: var(--font-xl);
+  margin: var(--space-xxl) 0 var(--space-lg);
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  padding: 0 var(--space-lg);
+  font-weight: 700;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 3px;
+}
+
+.content-box {
+  margin: 0 var(--space-lg) var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--card-dark);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s;
+  backdrop-filter: blur(5px);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.light .content-box {
+  background: var(--card-light);
+  border-color: rgba(0,0,0,0.1);
+}
+.content-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* === شبكة الألعاب والتطبيقات === */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-lg);
+  justify-items: center;
+}
+
+.game, .app {
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 160px;
+}
+
+.game:hover, .app:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.game, .app {
+  background: var(--card-dark);  
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; 
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  gap: var(--space-sm);
+}
+body.light .game, body.light .app {
+  background: var(--card-light);
+  border-color: rgba(0,0,0,0.1);
+}
+
+/* تأثير عند المرور */
+.game:hover, .app:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(255,77,77,0.2);
+  border-color: rgba(255, 148, 77, 0.3);
+}
+
+/* شارة الأكثر طلبًا */
+.game.most-popular::before {
+  content: "🔥 الأكثر طلباً";
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  font-size: var(--font-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  z-index: 2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* نظام التقييم */
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-xs) 0;
+  font-size: var(--font-xs);
+  gap: var(--space-xs);
+}
+
+.stars {
+  color: #ffcc00;
+  direction: ltr;
+  letter-spacing: -1px;
+}
+
+.rating-count {
+  color: #888;
+  font-weight: 500;
+}
+
+/* الصور */
+.game img, .app img {  
+  width: 80px;
+  height: 80px;
+  object-fit: cover;  
+  border-radius: var(--radius-md);  
+  transition: transform 0.3s;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+}  
+
+.game:hover img, .app:hover img {
+  transform: scale(1.08);
+  border-color: rgba(255, 148, 77, 0.3);
+}
+
+.game-name, .app-name {
+  margin: var(--space-xs) 0;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+}
+
+/* زر الشحن */
+.charge-btn {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-sm);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(255, 77, 77, 0.3);
+  min-width: 80px;
+}
+.charge-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+.charge-btn:hover::before {
+  left: 100%;
+}
+.charge-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+}
+
+/* ألعاب أو تطبيقات غير متوفرة */
+.disabled {
+  opacity: 0.5;
+  pointer-events: auto; 
+  filter: grayscale(0.7);
+}
+
+/* === خطوات الشراء === */
+.purchase-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-xl) var(--space-lg);
+  padding: 0 var(--space-md);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.step-card {
+  background: var(--card-dark);
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+body.light .step-card {
+  background: var(--card-light);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: var(--font-lg);
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--secondary-color);
+  line-height: 1.3;
+}
+
+.step-desc {
+  font-size: var(--font-sm);
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* === ميزات الموقع === */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-xl) var(--space-lg);
+  padding: 0 var(--space-md);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.feature-card {
+  background: var(--card-dark);
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+body.light .feature-card {
+  background: var(--card-light);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.feature-icon {
+  font-size: 32px;
+  display: block;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-title {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--secondary-color);
+  line-height: 1.3;
+}
+
+.feature-desc {
+  font-size: var(--font-sm);
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* === نافذة الترحيب المميزة === */
+.welcome-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.8s ease;
+  padding: var(--space-lg);
+}
+
+.welcome-content {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xxl);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(255, 77, 77, 0.3);
+  border: 2px solid rgba(255, 148, 77, 0.3);
+  animation: popIn 0.6s ease-out 0.3s both;
+  transform-origin: center;
+}
+
+.welcome-content::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color), var(--primary-color));
+  border-radius: calc(var(--radius-xl) + 2px);
+  z-index: -1;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.welcome-icon {
+  font-size: 60px;
+  margin-bottom: var(--space-lg);
+  display: block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+  40% {transform: translateY(-10px);}
+  60% {transform: translateY(-5px);}
+}
+
+.welcome-content h2 {
+  color: var(--secondary-color);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-xxl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.welcome-content p {
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  opacity: 0.9;
+  font-size: var(--font-md);
+}
+
+.welcome-features {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin: var(--space-xl) 0;
+  flex-wrap: wrap;
+}
+
+.welcome-feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.welcome-feature i {
+  color: var(--secondary-color);
+  font-size: 18px;
+}
+
+.welcome-btn {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: 25px;
+  font-size: var(--font-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: var(--space-lg);
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+  min-width: 200px;
+}
+
+.welcome-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.6);
+}
+
+/* === نافذة غير متوفرة === */
+.not-available-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.5s ease;
+  padding: var(--space-lg);
+}
+
+.not-available-content {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xxl);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(255, 77, 77, 0.3);
+  border: 2px solid rgba(255, 148, 77, 0.3);
+  animation: popIn 0.5s ease-out;
+  transform-origin: center;
+}
+
+.not-available-content h2 {
+  color: var(--secondary-color);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.not-available-content p {
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  opacity: 0.9;
+  font-size: var(--font-md);
+}
+
+.not-available-btn {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 20px;
+  font-size: var(--font-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: var(--space-lg);
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+  min-width: 120px;
+}
+
+.not-available-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.6);
+}
+
+/* === الفوتر === */
+footer {
+  background: rgba(10, 10, 10, 0.95);
+  color: #888;
+  padding: var(--space-xxl) var(--space-lg) var(--space-xl);
+  font-size: var(--font-sm);
+  margin-top: var(--space-xxl);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+body.light footer {
+  background: rgba(255,255,255,0.95);
+  border-top: 1px solid rgba(0,0,0,0.1);
+  color: #555;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-xl);
+  text-align: right;
+}
+
+.footer-section h3 {
+  color: var(--secondary-color);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-md);
+  font-weight: 700;
+}
+
+.footer-section p, .footer-section a {
+  color: #aaa;
+  text-decoration: none;
+  display: block;
+  margin-bottom: var(--space-sm);
+  transition: color 0.3s;
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+body.light .footer-section p, 
+body.light .footer-section a {
+  color: #666;
+}
+
+.footer-section a:hover {
+  color: var(--secondary-color);
+}
+
+.footer-bottom {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  font-size: var(--font-sm);
+}
+
+/* === تحسين التوافق مع الموبايل === */
+@media (max-width: 768px) {
+  :root {
+    --space-xs: 3px;
+    --space-sm: 6px;
+    --space-md: 12px;
+    --space-lg: 18px;
+    --space-xl: 24px;
+    --space-xxl: 36px;
+  }
+  
+  .header {
+    padding: var(--space-md);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+  
+  .logo {
+    font-size: 22px;
+  }
+  
+  .nav-menu {
+    gap: var(--space-sm);
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: var(--space-sm);
+  }
+  
+  .nav-link {
+    font-size: var(--font-xs);
+    padding: var(--space-xs) var(--space-sm);
+  }
+  
+  .hero {
+    padding: var(--space-xl) var(--space-md);
+  }
+  
+  .hero h1 {
+    font-size: var(--font-xl);
+  }
+  
+  .hero p {
+    font-size: var(--font-sm);
+  }
+  
+  .mini-stats {
+    gap: var(--space-md);
+  }
+  
+  .mini-stat {
+    padding: var(--space-md);
+    min-width: 100px;
+  }
+  
+  .mini-number {
+    font-size: var(--font-lg);
+  }
+  
+  .games-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-md);
+  }
+  
+  .game, .app {
+    min-height: 160px;
+    padding: var(--space-md);
+    max-width: 140px;
+  }
+  
+  .game img, .app img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .purchase-steps, .features {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  
+  .welcome-content, .not-available-content {
+    padding: var(--space-xl);
+  }
+  
+  .welcome-content h2, .not-available-content h2 {
+    font-size: var(--font-xl);
+  }
+  
+  .section-title {
+    font-size: var(--font-lg);
+  }
+  
+  .content-box {
+    padding: var(--space-lg);
+    margin: 0 var(--space-md) var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-menu {
+    gap: var(--space-xs);
+  }
+  
+  .nav-link {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+  
+  .nav-icon {
+    font-size: 12px;
+  }
+  
+  .toggle-theme {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+  
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .welcome-features {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    text-align: center;
+  }
+}
+
+/* تأثيرات دخول العناصر */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* جسيمات متحركة في الخلفية */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: rgba(255, 148, 77, 0.2);
+  border-radius: 50%;
+  animation: float 15s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+/* أنيميشن للتنقل السلس */
+@keyframes smoothScroll {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.smooth-scroll {
+  animation: smoothScroll 0.5s ease-out;
+}
+
+/* تحسينات للعرض على الشاشات الكبيرة */
+@media (min-width: 1400px) {
+  .hero, .content-box, .purchase-steps, .features, .footer-content {
+    max-width: 1300px;
+  }
+  
+  .games-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+
+/* تحسينات الألوان الجديدة */
+.color-accent-1 { color: #ff6b6b; }
+.color-accent-2 { color: #ffa726; }
+.color-accent-3 { color: #4fc3f7; }
+.color-accent-4 { color: #66bb6a; }
+
+/* تأثيرات ديناميكية جديدة */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* تأثيرات جديدة للبطاقات */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* تحسينات للزر */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.btn-glow:hover::before {
+  left: 100%;
+}
+
+/* تحسينات للصور */
+.img-hover {
+  transition: all 0.3s ease;
+}
+
+.img-hover:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* تحسينات للشعار */
+.logo-glow {
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+  transition: all 0.3s ease;
+}
+
+.logo-glow:hover {
+  text-shadow: 0 0 20px rgba(255, 77, 77, 0.8);
+  transform: scale(1.05);
+}
+
+/* شاشة التحميل */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a2e 50%, #16213e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 148, 77, 0.3);
+  border-top: 5px solid var(--secondary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.loading-subtext {
+  font-size: var(--font-sm);
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">PAYZOO</div>
+    <div class="loading-subtext">جاري التحميل...</div>
+  </div>
+</div>
+
+<!-- جسيمات الخلفية -->
+<div class="particles" id="particles"></div>
+
+<!-- شريط التقدم -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- نافذة الترحيب المميزة -->
+<div class="welcome-popup" id="welcomePopup">
+  <div class="welcome-content">
+    <span class="welcome-icon">🎮</span>
+    <h2>مرحباً بك في عالم الألعاب!</h2>
+    <p>أهلاً بك في أفضل منصة لشحن الألعاب والتطبيقات</p>
+    
+    <div class="welcome-features">
+      <div class="welcome-feature">
+        <i>⚡</i>
+        <span>شحن فوري</span>
+      </div>
+      <div class="welcome-feature">
+        <i>🔒</i>
+        <span>آمن ومضمون</span>
+      </div>
+      <div class="welcome-feature">
+        <i>💎</i>
+        <span>أفضل الأسعار</span>
+      </div>
+    </div>
+    
+    <p>استمتع بتجربة شراء سلسة وسريعة مع دعم فني متاح 24/7</p>
+    <button class="welcome-btn" onclick="closeWelcomePopup()">ابدأ التسوق الآن</button>
+  </div>
+</div>
+
+<!-- نافذة غير متوفرة -->
+<div class="not-available-popup" id="notAvailablePopup">
+  <div class="not-available-content">
+    <h2>❌ غير متوفر حالياً</h2>
+    <p>هذا المنتج أو العرض غير متوفر حالياً</p>
+    <p>سيتم توفيره في أقرب وقت ✨</p>
+    <button class="not-available-btn" onclick="closeNotAvailable()">حسناً</button>
+  </div>
+</div>
+
+<div class="header">
+  <!-- الشعار الجديد PAYZOO -->
+  <a href="#" class="logo logo-glow">
+    <span class="logo-icon"></span>
+    <span class="logo-text">
+      <span class="logo-pay">PAY</span>
+      <span class="logo-z">Z</span>
+      <span class="logo-oo">OO</span>
+    </span>
+  </a>
+  
+  <div class="nav-menu">
+    <a href="#" class="nav-link active" onclick="navigateTo('home')">
+      <span class="nav-icon">🏠</span>
+      الرئيسية
+    </a>
+    <a href="#games-section" class="nav-link" onclick="navigateTo('games')">
+      <span class="nav-icon">🎮</span>
+      الألعاب
+    </a>
+    <a href="#apps-section" class="nav-link" onclick="navigateTo('apps')">
+      <span class="nav-icon">📱</span>
+      التطبيقات
+    </a>
+    <!-- تم إزالة قسم الدعم -->
+    <button class="toggle-theme" onclick="toggleTheme()">
+      <span id="themeIcon">🌙</span>
+      الوضع
+    </button>
+  </div>
+</div>
+
+<!-- الهيرو سيكشن -->
+<section class="hero">
+  <h1>منصة شحن الألعاب والتطبيقات</h1>
+  <p>أسرع وأأمن طريقة لشحن رصيد الألعاب والتطبيقات المفضلة لديك</p>
+  
+  <div class="mini-stats">
+    <div class="mini-stat">
+      <span class="mini-number" id="completedOrders">5,247</span>
+      <span class="mini-label">طلب مكتمل</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-number">4.8</span>
+      <span class="mini-label">تقييم عام</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-number">900</span>
+      <span class="mini-label">عميل راضي</span>
+    </div>
+  </div>
+</section>
+
+<div class="search-container">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="ابحث عن لعبتك أو تطبيقك...">
+    <i>🔍</i>
+  </div>
+</div>
+
+<!-- خطوات الشراء -->
+<h2 class="section-title">🚀 خطوات الشراء السريعة</h2>
+<div class="purchase-steps">
+  <div class="step-card fade-in card-hover">
+    <div class="step-number">1</div>
+    <h3 class="step-title">اختر المنتج</h3>
+    <p class="step-desc">اختر اللعبة أو التطبيق المفضل لديك من القائمة</p>
+  </div>
+  
+  <div class="step-card fade-in card-hover">
+    <div class="step-number">2</div>
+    <h3 class="step-title">حدد العرض</h3>
+    <p class="step-desc">اختر العرض المناسب واضغط على زر الشحن</p>
+  </div>
+  
+  <div class="step-card fade-in card-hover">
+    <div class="step-number">3</div>
+    <h3 class="step-title">أدخل المعلومات</h3>
+    <p class="step-desc">أدخل معلومات حسابك وتأكد من صحتها</p>
+  </div>
+  
+  <div class="step-card fade-in card-hover">
+    <div class="step-number">4</div>
+    <h3 class="step-title">استلم الشحن</h3>
+    <p class="step-desc">استلم الشحن فوراً بعد تأكيد الطلب</p>
+  </div>
+</div>
+
+<!-- قسم الألعاب -->
+<div id="games-section" class="smooth-scroll">
+  <h2 class="section-title">🎲 جميع الألعاب</h2>
+  <div class="content-box">
+    <div class="games-grid">
+      <!-- الألعاب الأكثر طلباً -->
+      <div class="game most-popular card-hover">
+        <img src="https://i.postimg.cc/QM4hTLcP/1.jpg" class="img-hover">
+        <span class="game-name">FREE FIRE</span>
+        <div class="rating">
+          <span class="rating-count">(4.8)</span>
+          <span class="stars">★★★★★</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('freefire.html')">اشحن</button>
+      </div>
+
+      <div class="game most-popular card-hover">
+        <img src="https://i.postimg.cc/vmHGT8xf/2.jpg" class="img-hover">
+        <span class="game-name">PUBG MOBILE</span>
+        <div class="rating">
+          <span class="rating-count">(4.7)</span>
+          <span class="stars">★★★★★</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('pubg.html')">اشحن</button>
+      </div>
+
+      <!-- باقي الألعاب -->
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/qvCpCD1M/images-13.jpg" class="img-hover">
+        <span class="game-name">MOBILE LEGENDS</span>
+        <div class="rating">
+          <span class="rating-count">(4.6)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('mobilelegends.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/P5MtdvJd/2.png" class="img-hover">
+        <span class="game-name">BRAWL STARS</span>
+        <div class="rating">
+          <span class="rating-count">(4.5)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('brawlstars.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/261mdHw5/4.jpg" class="img-hover">
+        <span class="game-name">BLOOD STRIKE</span>
+        <div class="rating">
+          <span class="rating-count">(4.3)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('bloodstrike.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/QxzXCZky/images-15.jpg" class="img-hover">
+        <span class="game-name">GENSHIN IMPACT</span>
+        <div class="rating">
+          <span class="rating-count">(4.8)</span>
+          <span class="stars">★★★★★</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('genshin.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/DfQDtrXm/images-30.jpg" class="img-hover">
+        <span class="game-name">DELTA FORCE</span>
+        <div class="rating">
+          <span class="rating-count">(4.2)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('deltaforce.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/85xGZhKm/7.jpg" class="img-hover">
+        <span class="game-name">CLASH ROYALE</span>
+        <div class="rating">
+          <span class="rating-count">(4.4)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('clashroyal.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/m2jH5k4F/images-18.jpg" class="img-hover">
+        <span class="game-name">ARENA BREAKOUT</span>
+        <div class="rating">
+          <span class="rating-count">(4.3)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('arenabreakout.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/X745LFRb/images-19.jpg" class="img-hover">
+        <span class="game-name">UNDAWN</span>
+        <div class="rating">
+          <span class="rating-count">(4.1)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('undawn.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/zXvzqGWh/images-20.jpg" class="img-hover">
+        <span class="game-name">WUTHERING WAVES</span>
+        <div class="rating">
+          <span class="rating-count">(4.6)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('wuthernigwaves.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/QMbrZ26C/images.jpg" class="img-hover">
+        <span class="game-name">ROBLOX</span>
+        <div class="rating">
+          <span class="rating-count">(4.7)</span>
+          <span class="stars">★★★★★</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('roblox.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/V6VpYmXf/5.jpg" class="img-hover">
+        <span class="game-name">CLASH OF CLANS</span>
+        <div class="rating">
+          <span class="rating-count">(4.5)</span>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('clashofclans.html')">اشحن</button>
+      </div>
+
+      <div class="game card-hover">
+        <img src="https://i.postimg.cc/G2vBJhzt/images-12.jpg" class="img-hover">
+        <span class="game-name">LEAGUE OF LEGENDS</span>
+        <div class="rating">
+          <span class="rating-count">(4.8)</span>
+          <span class="stars">★★★★★</span>
+        </div>
+        <button class="charge-btn btn-glow" onclick="goTo('lol.html')">اشحن</button>
+      </div>
+
+      <!-- ألعاب غير متوفرة -->
+      <div class="game disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/7LGJhN2g/COD-Warzone-Mobile-Key-Art.png" class="img-hover">
+        <span class="game-name">WARZONE</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+
+      <div class="game disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/jSTxV4s8/image.png" class="img-hover">
+        <span class="game-name">E FOOTBALL</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+
+      <div class="game disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/LscY1ZtG/images-14.jpg" class="img-hover">
+        <span class="game-name">FC MOBILE</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+
+      <div class="game disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/P5qwsHfV/images-16.jpg" class="img-hover">
+        <span class="game-name">FARLIGHT</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- قسم التطبيقات -->
+<div id="apps-section" class="smooth-scroll">
+  <h2 class="section-title">📱 التطبيقات</h2>
+  <div class="content-box">
+    <div class="games-grid">
+      <!-- تطبيقات غير متوفرة -->
+      <div class="app disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/tgC5cMBg/images-33.jpg" class="img-hover">
+        <span class="app-name">Netflix</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+      <div class="app disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/mr2wn5mk/images-5.png" class="img-hover">
+        <span class="app-name">Youtube</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+            <div class="app disabled card-hover" onclick="notAvailable()">
+        <img src="https://i.postimg.cc/Z5LHVSxN/15.png" class="img-hover">
+        <span class="app-name">Snapchat</span>
+        <div class="rating">
+          <span class="rating-count">(-)</span>
+          <span class="stars">☆☆☆☆☆</span>
+        </div>
+        <button class="charge-btn">اشحن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ميزات الموقع -->
+<h2 class="section-title">💎 مميزاتنا</h2>
+<div class="features">
+  <div class="feature-card card-hover">
+    <span class="feature-icon">⚡</span>
+    <h3 class="feature-title">شحن فوري</h3>
+    <p class="feature-desc">شحن فوري خلال ثواني معدودة بعد تأكيد الطلب</p>
+  </div>
+  <div class="feature-card card-hover">
+    <span class="feature-icon">🔒</span>
+    <h3 class="feature-title">آمن ومضمون</h3>
+    <p class="feature-desc">معاملات آمنة ومدفوعات مشفرة لحماية معلوماتك</p>
+  </div>
+  <div class="feature-card card-hover">
+    <span class="feature-icon">💎</span>
+    <h3 class="feature-title">جودة عالية</h3>
+    <p class="feature-desc">أفضل العروض وأجود الخدمات بأقل الأسعار</p>
+  </div>
+  <div class="feature-card card-hover">
+    <span class="feature-icon">🎁</span>
+    <h3 class="feature-title">عروض حصرية</h3>
+    <p class="feature-desc">خصومات وعروض خاصة للمستخدمين الجدد والدائمين</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>عن الموقع</h3>
+      <p>أفضل موقع لشحن الألعاب والتطبيقات بشحن فوري وآمن وخدمة عملاء على مدار الساعة.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h3>روابط سريعة</h3>
+      <a href="#" onclick="navigateTo('home')">الرئيسية</a>
+      <a href="#games-section" onclick="navigateTo('games')">الألعاب</a>
+      <a href="#apps-section" onclick="navigateTo('apps')">التطبيقات</a>
+      <!-- تم إزالة رابط الدعم -->
+    </div>
+    
+    <div class="footer-section">
+      <h3>معلومات الاتصال</h3>
+      <p>إنستغرام: @games_charge</p>
+      <p>واتساب: +966 123 456 789</p>
+      <p>البريد الإلكتروني: info@games-charge.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    ⓒ 2025 PAYZOO - جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<script>
+// حفظ موضع التمرير قبل الانتقال
+let scrollPosition = 0;
+
+// نظام نافذة الترحيب المحسن
+window.onload = function() {
+  const welcomeShown = sessionStorage.getItem("welcomeShown");
+  const isReturningFromSubpage = sessionStorage.getItem("returningFromSubpage");
+  
+  // إخفاء شاشة التحميل بعد تحميل الصفحة
+  setTimeout(() => {
+    document.getElementById("loadingScreen").classList.add("hidden");
+  }, 800);
+  
+  // استعادة موضع التمرير إذا كان المستخدم عائداً من صفحة فرعية
+  if (isReturningFromSubpage) {
+    const savedScrollPosition = sessionStorage.getItem("scrollPosition");
+    if (savedScrollPosition) {
+      setTimeout(() => {
+        window.scrollTo(0, parseInt(savedScrollPosition));
+      }, 100);
+    }
+    sessionStorage.removeItem("returningFromSubpage");
+  }
+  
+  // لا تظهر نافذة الترحيب إذا كان المستخدم عائداً من صفحة فرعية
+  if (!welcomeShown && !isReturningFromSubpage) {
+    setTimeout(() => {
+      document.getElementById("welcomePopup").style.display = "flex";
+    }, 1000);
+    sessionStorage.setItem("welcomeShown", "true");
+  }
+  
+  // زيادة عداد الطلبات المكتملة
+  increaseCounter('completedOrders', 5247, 1200, 100);
+  
+  // إضافة تأثيرات دخول للعناصر
+  addScrollAnimations();
+  
+  // إنشاء الجسيمات
+  createParticles();
+}
+
+// حفظ موضع التمرير قبل الانتقال إلى صفحة فرعية
+window.addEventListener('scroll', function() {
+  scrollPosition = window.pageYOffset;
+});
+
+// نظام التنقل المحسن
+function navigateTo(section) {
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => link.classList.remove('active'));
+  
+  event.currentTarget.classList.add('active');
+  
+  switch(section) {
+    case 'home':
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      break;
+    case 'games':
+      document.getElementById('games-section').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+      break;
+    case 'apps':
+      document.getElementById('apps-section').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+      break;
+  }
+}
+
+function closeWelcomePopup() {
+  document.getElementById("welcomePopup").style.display = "none";
+}
+
+// شريط التقدم
+window.addEventListener('scroll', function() {
+  const winHeight = window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight;
+  const scrollTop = window.pageYOffset;
+  const trackLength = docHeight - winHeight;
+  const progress = Math.floor(scrollTop / trackLength * 100);
+  document.getElementById('progressBar').style.width = progress + '%';
+});
+
+function notAvailable() {
+  document.getElementById("notAvailablePopup").style.display = "flex";
+}
+
+function closeNotAvailable() {
+  document.getElementById("notAvailablePopup").style.display = "none";
+}
+
+function goTo(page) {
+  // حفظ موضع التمرير الحالي قبل الانتقال
+  sessionStorage.setItem("scrollPosition", scrollPosition.toString());
+  
+  // وضع علامة أن المستخدم ذاهب إلى صفحة فرعية
+  sessionStorage.setItem("goingToSubpage", "true");
+  
+  // إظهار شاشة التحميل
+  document.getElementById("loadingScreen").classList.remove("hidden");
+  
+  // الانتقال بعد فترة قصيرة لإظهار شاشة التحميل
+  setTimeout(() => {
+    window.location.href = page;
+  }, 500);
+}
+
+// التحقق عند العودة من الصفحات الفرعية
+window.addEventListener('pageshow', function(event) {
+  if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+    // إذا كان المستخدم عائداً من صفحة فرعية
+    if (sessionStorage.getItem("goingToSubpage")) {
+      sessionStorage.setItem("returningFromSubpage", "true");
+      sessionStorage.removeItem("goingToSubpage");
+      
+      // إعادة تحميل الصفحة بلطف للحفاظ على الحالة
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    }
+  }
+});
+
+function toggleTheme() {
+  const body = document.body;
+  const themeIcon = document.getElementById("themeIcon");
+  body.classList.toggle("light");
+  
+  if (body.classList.contains("light")) {
+    themeIcon.textContent = "☀️";
+  } else {
+    themeIcon.textContent = "🌙";
+  }
+}
+
+// البحث الديناميكي
+document.getElementById("search").addEventListener("input", function() {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll(".game, .app").forEach(item=>{
+    const name = item.querySelector(".game-name, .app-name").textContent.toLowerCase();
+    item.style.display = name.includes(val) ? "flex" : "none";
+  });
+});
+
+// زيادة العداد برسوم متحركة
+function increaseCounter(elementId, start, end, duration) {
+  let obj = document.getElementById(elementId);
+  let startTime = null;
+  
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    obj.innerHTML = Math.floor(progress * (end - start) + start);
+    
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    }
+  }
+  
+  window.requestAnimationFrame(step);
+}
+
+// تأثيرات دخول العناصر عند التمرير
+function addScrollAnimations() {
+  const fadeElements = document.querySelectorAll('.fade-in');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  fadeElements.forEach(el => {
+    observer.observe(el);
+  });
+}
+
+// إنشاء جسيمات الخلفية
+function createParticles() {
+  const particlesContainer = document.getElementById('particles');
+  const particleCount = 20;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    
+    // أحجام وألوان عشوائية
+    const size = Math.random() * 3 + 1;
+    const color = `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, 77, ${Math.random() * 0.2 + 0.1})`;
+    
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.background = color;
+    
+    // مواقع عشوائية
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.top = `${Math.random() * 100}%`;
+    
+    // مدة عشوائية للحركة
+    particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+    particle.style.animationDelay = `${Math.random() * 5}s`;
+    
+    particlesContainer.appendChild(particle);
+  }
+}
+
+// إضافة تأثيرات تفاعلية إضافية
+document.addEventListener('DOMContentLoaded', function() {
+  // تأثيرات للبطاقات عند التمرير
+  const cards = document.querySelectorAll('.game, .app, .step-card, .feature-card');
+  
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.classList.add('pulse');
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.classList.remove('pulse');
+    });
+  });
+  
+  // تأثيرات للشعار
+  const logo = document.querySelector('.logo');
+  logo.addEventListener('mouseenter', function() {
+    this.classList.add('shimmer');
+  });
+  
+  logo.addEventListener('mouseleave', function() {
+    this.classList.remove('shimmer');
+  });
+});
+</script>
+
+</body>
+</html>
